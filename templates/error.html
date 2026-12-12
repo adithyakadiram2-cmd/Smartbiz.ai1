@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{ code }} · SmartBiz AI</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="login-page">
+<div class="login-card error-card">
+  <span class="eyebrow">ERROR {{ code }}</span>
+  <h1>{{ message }}</h1>
+  <p>The page you asked for could not be shown.</p>
+  {% if current_user.is_authenticated %}
+    <a class="btn primary full" href="{{ url_for('dashboard') }}">Back to dashboard</a>
+  {% else %}
+    <a class="btn primary full" href="{{ url_for('login') }}">Go to sign in</a>
+  {% endif %}
+</div>
+</body>
+</html>
