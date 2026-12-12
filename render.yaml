@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: smartbiz-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 120
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.8
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ADMIN_USERNAME
+        value: admin
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: BUSINESS_NAME
+        value: SmartBiz Store
+      # Optional, for data that survives restarts: add a Render PostgreSQL database and set
+      # DATABASE_URL to its Internal Database URL (in the dashboard, not in this file).
